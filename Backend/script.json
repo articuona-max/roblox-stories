@@ -1,0 +1,150 @@
+{
+  "title": "The Fifth Arm",
+  "hook_summary": "A Roblox avatar keeps sprouting extra arms that point at its owner, until the player realizes the arms were never on the screen.",
+  "scenes": [
+    {
+      "id": 1,
+      "speaker": "narrator",
+      "text": "My Roblox avatar has four arms. I only drew two.",
+      "emotion": "shocked",
+      "camera": "close_up",
+      "setting": "bedroom",
+      "sfx": "vine_boom"
+    },
+    {
+      "id": 2,
+      "speaker": "narrator",
+      "text": "This morning it grew a fifth one mid-match.",
+      "emotion": "scared",
+      "camera": "close_up",
+      "setting": "bedroom",
+      "sfx": "heartbeat"
+    },
+    {
+      "id": 3,
+      "speaker": "narrator",
+      "text": "It waved at me. I never touched a key.",
+      "emotion": "scared",
+      "camera": "medium",
+      "setting": "bedroom",
+      "sfx": "whoosh"
+    },
+    {
+      "id": 4,
+      "speaker": "narrator",
+      "text": "I deleted the account. Started a brand new one.",
+      "emotion": "neutral",
+      "camera": "over_shoulder",
+      "setting": "bedroom",
+      "sfx": "none"
+    },
+    {
+      "id": 5,
+      "speaker": "narrator",
+      "text": "New avatar. Same arms. One extra.",
+      "emotion": "shocked",
+      "camera": "close_up",
+      "setting": "bedroom",
+      "sfx": "ding"
+    },
+    {
+      "id": 6,
+      "speaker": "friend",
+      "text": "Dude, it's waving at me.",
+      "emotion": "scared",
+      "camera": "medium",
+      "setting": "bedroom",
+      "sfx": "gasp"
+    },
+    {
+      "id": 7,
+      "speaker": "narrator",
+      "text": "Every hand pointed at my desk chair.",
+      "emotion": "scared",
+      "camera": "low_angle",
+      "setting": "bedroom",
+      "sfx": "heartbeat"
+    },
+    {
+      "id": 8,
+      "speaker": "narrator",
+      "text": "I yanked the router out. Slept on the couch.",
+      "emotion": "angry",
+      "camera": "wide",
+      "setting": "living_room",
+      "sfx": "door_slam"
+    },
+    {
+      "id": 9,
+      "speaker": "narrator",
+      "text": "3 a.m. My phone lit up alone.",
+      "emotion": "shocked",
+      "camera": "close_up",
+      "setting": "living_room",
+      "sfx": "ding"
+    },
+    {
+      "id": 10,
+      "speaker": "narrator",
+      "text": "One arm pushed through the screen glass.",
+      "emotion": "scared",
+      "camera": "close_up",
+      "setting": "living_room",
+      "sfx": "whoosh"
+    },
+    {
+      "id": 11,
+      "speaker": "mom",
+      "text": "Honey, dinner's ready!",
+      "emotion": "neutral",
+      "camera": "medium",
+      "setting": "living_room",
+      "sfx": "none"
+    },
+    {
+      "id": 12,
+      "speaker": "narrator",
+      "text": "I ran downstairs. Everyone was waving.",
+      "emotion": "running",
+      "camera": "wide",
+      "setting": "living_room",
+      "sfx": "footsteps"
+    },
+    {
+      "id": 13,
+      "speaker": "narrator",
+      "text": "Mom. Dad. My little sister. Five arms each.",
+      "emotion": "shocked",
+      "camera": "wide",
+      "setting": "living_room",
+      "sfx": "gasp"
+    },
+    {
+      "id": 14,
+      "speaker": "narrator",
+      "text": "Nobody blinked. They just kept waving.",
+      "emotion": "scared",
+      "camera": "medium",
+      "setting": "living_room",
+      "sfx": "heartbeat"
+    },
+    {
+      "id": 15,
+      "speaker": "narrator",
+      "text": "I looked at my own hands.",
+      "emotion": "scared",
+      "camera": "close_up",
+      "setting": "living_room",
+      "sfx": "none"
+    },
+    {
+      "id": 16,
+      "speaker": "narrator",
+      "text": "Four. The fifth was still loading.",
+      "emotion": "shocked",
+      "camera": "close_up",
+      "setting": "living_room",
+      "sfx": "vine_boom"
+    }
+  ]
+}
