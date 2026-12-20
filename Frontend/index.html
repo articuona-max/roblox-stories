@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shorts Studio</title>
+    <meta name="description" content="Fetch a YouTube transcript, draft a 9:16 Shorts script, validate it and save it." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <h1>Shorts Studio</h1>
+          <p>9:16 Roblox stories · fetch → draft → validate → save</p>
+        </div>
+      </div>
+      <nav class="steps" aria-label="Pipeline steps">
+        <span class="step" data-step="source">1 Source</span>
+        <span class="step" data-step="transcript">2 Transcript</span>
+        <span class="step" data-step="script">3 Script</span>
+        <span class="step" data-step="storyboard">4 Storyboard</span>
+      </nav>
+      <div id="health" class="health" title="API status">checking api…</div>
+    </header>
+
+    <main class="grid">
+      <section class="panel" id="panel-source">
+        <header class="panel-head">
+          <h2>Source</h2>
+          <span class="hint">url or 11-character id</span>
+        </header>
+        <form id="fetch-form" class="stack">
+          <input
+            id="url"
+            name="url"
+            type="text"
+            placeholder="https://youtu.be/dQw4w9WgXcQ"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <div class="row wrap">
+            <label class="field">
+              Language
+              <select id="languages">
+                <option value="en">English</option>
+                <option value="en,es">English + Spanish</option>
+                <option value="es">Spanish</option>
+                <option value="en,de,fr">English + German + French</option>
+              </select>
+            </label>
+            <label class="field narrow">
+              Retries
+              <input id="retries" type="number" min="1" max="6" value="3" />
+            </label>
+            <button id="fetch" class="primary" type="submit">Fetch transcript</button>
+          </div>
+        </form>
+        <div id="fetch-status" class="status" hidden></div>
+        <div id="transactions" class="transactions"></div>
+      </section>
+
+      <section class="panel" id="panel-transcript">
+        <header class="panel-head">
+          <h2>Transcript</h2>
+          <span id="transcript-meta" class="hint">—</span>
+        </header>
+        <div id="transcript-body" class="scroll">
+          <p class="empty">Fetch a video to see its captions.</p>
+        </div>
+        <div class="row">
+          <button id="draft" type="button" disabled>Draft scenes</button>
+          <button id="copy" type="button" class="ghost" disabled>Copy text</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-script">
+        <header class="panel-head">
+          <h2>Script JSON</h2>
+          <span id="script-meta" class="hint">—</span>
+        </header>
+        <textarea
+          id="script-json"
+          spellcheck="false"
+          aria-label="Script JSON"
+          placeholder="Paste a script, or fetch a transcript and press Draft scenes."
+        ></textarea>
+        <div class="row wrap">
+          <button id="validate" type="button" class="primary">Validate</button>
+          <button id="save" type="button">Save script.json</button>
+          <button id="load" type="button" class="ghost">Load saved</button>
+        </div>
+        <ul id="issues" class="issues"></ul>
+      </section>
+
+      <section class="panel" id="panel-storyboard">
+        <header class="panel-head">
+          <h2>Storyboard</h2>
+          <span id="budget" class="hint">—</span>
+        </header>
+        <div class="budget-bar" role="presentation"><span id="budget-fill"></span></div>
+        <div id="storyboard" class="cards">
+          <p class="empty">Scenes appear here.</p>
+        </div>
+      </section>
+
+      <section class="panel wide" id="panel-library">
+        <header class="panel-head">
+          <h2>Library</h2>
+          <span id="library-meta" class="hint">sqlite · videos, transcripts, scripts, files</span>
+        </header>
+        <div class="library">
+          <div id="library-list" class="lib-list">
+            <p class="empty">No tracked videos yet. Fetch a transcript to start.</p>
+          </div>
+          <div id="library-detail" class="lib-detail">
+            <p class="empty">Pick a tracked video to see its transcript, scripts and files.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
