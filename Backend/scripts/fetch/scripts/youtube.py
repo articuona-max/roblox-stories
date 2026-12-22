@@ -443,18 +443,39 @@ class Youtube(ScriptSource):
         except json.JSONDecodeError as exc:
             raise ValidationError(f"caption payload is not JSON: {exc}") from exc
 
+        events = payload.get("events") or []
+        # Rolling auto-caption tracks repeat each line's display window in
+        # dDurationMs, and emit a newline event when the line finishes. Use the
+        # next event's start to end each cue so cues never overlap.
+        starts: list[float] = []
+        for event in events:
+            try:
+                starts.append(float(event.get("tStartMs", 0)) / 1000.0)
+            except (TypeError, ValueError):
+                starts.append(0.0)
+
         cues: list[dict[str, Any]] = []
-        for event in payload.get("events") or []:
+        for index, event in enumerate(events):
             segments = event.get("segs")
             if not segments:
                 continue
             text = " ".join("".join(seg.get("utf8", "") for seg in segments).split())
             if not text or self._is_noise(text):
                 continue
-            start = float(event.get("tStartMs", 0)) / 1000.0
-            duration = float(event.get("dDurationMs", 0)) / 1000.0
+            start = starts[index]
+            try:
+                duration = float(event.get("dDurationMs", 0)) / 1000.0
+            except (TypeError, ValueError):
+                duration = 0.0
+            end = start + duration
+            for next_start in starts[index + 1 :]:
+                if next_start > start:
+                    end = min(end, next_start)
+                    break
+            if end <= start:
+                end = start + 0.01
             cues.append(
-                {"start": round(start, 3), "end": round(start + duration, 3), "text": text}
+                {"start": round(start, 3), "end": round(end, 3), "text": text}
             )
         return cues
 

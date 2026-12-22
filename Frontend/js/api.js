@@ -79,4 +79,35 @@ export const api = {
   deleteVideo: (videoId) =>
     request(`/videos/${encodeURIComponent(videoId)}`, { method: "DELETE" }),
   script: (scriptPk) => request(`/scripts/${scriptPk}`),
+  // Town Stories (town-story-engine bridge)
+  townStatus: () => request("/town/status"),
+  townCast: () => request("/town/cast"),
+  townStories: () => request("/town/stories"),
+  townStory: (name) => request(`/town/stories/${encodeURIComponent(name)}`),
+  townCreate: (payload) => request("/town/stories", { method: "POST", body: payload }),
+  townSaveScript: (name, text) =>
+    request(`/town/stories/${encodeURIComponent(name)}/script`, {
+      method: "PUT",
+      body: { text },
+    }),
+  townSavePlan: (name, plan) =>
+    request(`/town/stories/${encodeURIComponent(name)}/plan`, {
+      method: "PUT",
+      body: { plan },
+    }),
+  townDelete: (name) =>
+    request(`/town/stories/${encodeURIComponent(name)}`, { method: "DELETE" }),
+  townStartJob: (name, action, targetSeconds = undefined) => {
+    const body = { action };
+    if (targetSeconds !== undefined && targetSeconds !== null) {
+      body.target_seconds = targetSeconds;
+    }
+    return request(`/town/stories/${encodeURIComponent(name)}/jobs`, {
+      method: "POST",
+      body,
+    });
+  },
+  townJob: (jobId) => request(`/town/jobs/${encodeURIComponent(jobId)}`),
+  townCancelJob: (jobId) =>
+    request(`/town/jobs/${encodeURIComponent(jobId)}/cancel`, { method: "POST" }),
 };

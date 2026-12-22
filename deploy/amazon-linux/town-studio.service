@@ -1,0 +1,23 @@
+[Unit]
+Description=Roblox Shorts Studio + Town Story Engine
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@STUDIO_USER@
+Group=@STUDIO_GROUP@
+WorkingDirectory=@APP_DIR@/Roblox/Backend
+EnvironmentFile=/etc/town-studio.env
+ExecStart=@APP_DIR@/Roblox/deploy/amazon-linux/run-studio.sh
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

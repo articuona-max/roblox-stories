@@ -164,6 +164,45 @@ class YoutubeTests(unittest.TestCase):
         self.assertIn("[00:00] my avatar has four arms", data["timed_text"])
         self.assertTrue(source.validate(data))
 
+    def test_script_parses_rolling_json3_without_overlapping_cues(self):
+        rolling = json.dumps(
+            {
+                "events": [
+                    {
+                        "tStartMs": 100,
+                        "dDurationMs": 3600,
+                        "segs": [{"utf8": "In this town,"}, {"utf8": " everyone listens"}],
+                    },
+                    {"tStartMs": 1500, "dDurationMs": 1100, "aAppend": 1, "segs": [{"utf8": "\n"}]},
+                    {
+                        "tStartMs": 1510,
+                        "dDurationMs": 3400,
+                        "segs": [{"utf8": "but nobody speaks."}],
+                    },
+                    {"tStartMs": 3000, "dDurationMs": 1200, "aAppend": 1, "segs": [{"utf8": "\n"}]},
+                    {
+                        "tStartMs": 3010,
+                        "dDurationMs": 4000,
+                        "segs": [{"utf8": "The end."}],
+                    },
+                ]
+            }
+        ).encode()
+        source, _ = self.build([make_info()])
+        source._download_caption = lambda tx, url: rolling
+
+        data = source.script("https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+
+        self.assertEqual(
+            data["cues"],
+            [
+                {"start": 0.1, "end": 1.5, "text": "In this town, everyone listens"},
+                {"start": 1.51, "end": 3.0, "text": "but nobody speaks."},
+                {"start": 3.01, "end": 7.01, "text": "The end."},
+            ],
+        )
+        self.assertTrue(source.validate(data))
+
     def test_script_falls_back_to_auto_captions(self):
         info = make_info(subtitles={})
         source, _ = self.build([info])

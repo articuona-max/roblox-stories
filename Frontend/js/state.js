@@ -12,6 +12,14 @@ export const state = {
   videos: [],
   library: null,
   videoId: null,
+  // Town Stories (town-story-engine bridge)
+  townStatus: null,
+  townStories: [],
+  townSelected: null,
+  townSelectedName: null,
+  townRevision: 0,
+  townJob: null,
+  townBusy: false,
 };
 
 export function setState(patch) {

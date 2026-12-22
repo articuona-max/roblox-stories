@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -155,3 +155,29 @@ class ScriptSummary(BaseModel):
 
 class ScriptList(BaseModel):
     items: list[ScriptSummary] = Field(default_factory=list)
+
+
+# ---------------------------------------------------------------- Town Stories
+
+
+TownJobAction = Literal["check", "voice", "preview", "final", "post"]
+
+
+class TownStoryCreate(BaseModel):
+    title: str | None = Field(default=None, max_length=80)
+    script: str | None = Field(default=None, max_length=20000)
+    roblox_script: Script | None = None
+    target_seconds: float = Field(default=60, ge=10, le=180)
+
+
+class TownScriptUpdate(BaseModel):
+    text: str = Field(max_length=20000)
+
+
+class TownPlanUpdate(BaseModel):
+    plan: dict[str, Any]
+
+
+class TownJobCreate(BaseModel):
+    action: TownJobAction
+    target_seconds: float | None = Field(default=None, ge=10, le=180)

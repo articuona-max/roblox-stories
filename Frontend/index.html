@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Shorts Studio</title>
-    <meta name="description" content="Fetch a YouTube transcript, draft a 9:16 Shorts script, validate it and save it." />
+    <title>Shorts Studio · Roblox Stories & Town Stories</title>
+    <meta name="description" content="Fetch a YouTube transcript, draft and validate a 9:16 Roblox Shorts script, and make Town Story Engine videos." />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -13,7 +13,7 @@
         <span class="dot" aria-hidden="true"></span>
         <div>
           <h1>Shorts Studio</h1>
-          <p>9:16 Roblox stories · fetch → draft → validate → save</p>
+          <p>9:16 Roblox stories · fetch → draft → validate → save · Town Stories engine</p>
         </div>
       </div>
       <nav class="steps" aria-label="Pipeline steps">
@@ -103,6 +103,63 @@
         <div class="budget-bar" role="presentation"><span id="budget-fill"></span></div>
         <div id="storyboard" class="cards">
           <p class="empty">Scenes appear here.</p>
+        </div>
+      </section>
+
+      <section class="panel wide" id="panel-town">
+        <header class="panel-head">
+          <h2>Town Stories</h2>
+          <div class="row town-head-tools">
+            <span id="town-engine-status" class="hint">checking town engine…</span>
+            <button id="town-refresh" type="button" class="ghost">Refresh</button>
+          </div>
+        </header>
+        <p class="hint town-intro">
+          Build “In this town…” story videos with the Town Story Engine: create a starter from
+          text or your current Script JSON, edit narration and staging, then check, voice,
+          preview and render the final video.
+        </p>
+        <div class="town-layout">
+          <aside class="town-side">
+            <section class="town-create-box">
+              <h3>New town story</h3>
+              <label class="field" for="town-title">
+                Title
+                <input id="town-title" type="text" maxlength="80" placeholder="The Fifth Arm" autocomplete="off" />
+              </label>
+              <label class="field" for="town-script">
+                Story text
+                <textarea
+                  id="town-script"
+                  class="town-textarea town-script-new"
+                  placeholder="In this town, every kid floats. Nobody can come down…"
+                ></textarea>
+              </label>
+              <div class="row wrap town-create-row">
+                <label class="field narrow" for="town-target">
+                  Target seconds
+                  <input id="town-target" type="number" min="10" max="180" step="1" value="60" />
+                </label>
+                <button id="town-create" type="button" class="primary" disabled>Create from text</button>
+                <button id="town-create-json" type="button" disabled title="Turn the Script JSON panel into a starter town story">
+                  Create from Script JSON
+                </button>
+              </div>
+              <p class="hint">
+                Starter plans are not finished staging. Run <strong>Check</strong> to see which
+                hook, picture or camera fixes are still needed.
+              </p>
+            </section>
+            <section class="town-list-box">
+              <h3>Stories</h3>
+              <div id="town-story-list" class="town-list">
+                <p class="empty">Checking the town engine…</p>
+              </div>
+            </section>
+          </aside>
+          <div id="town-detail" class="town-detail">
+            <p class="empty">Pick a town story to see its video, narration, plan and engine jobs.</p>
+          </div>
         </div>
       </section>
 

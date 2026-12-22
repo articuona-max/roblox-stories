@@ -1,3 +1,5 @@
+import { renderTown } from "./town.js";
+
 const $ = (id) => document.getElementById(id);
 
 export function formatClock(seconds) {
@@ -24,6 +26,7 @@ export function render(state) {
   renderStoryboard(state);
   renderLibrary(state);
   renderBusy(state);
+  renderTown(state);
 }
 
 function renderSteps(state) {

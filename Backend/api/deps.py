@@ -6,6 +6,7 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
+from api.services.town import TownService
 from storage import ShortsStorage
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
@@ -18,5 +19,15 @@ def get_storage() -> ShortsStorage:
     return ShortsStorage(root)
 
 
+@lru_cache(maxsize=1)
+def get_town_service() -> TownService:
+    return TownService(log_root=get_storage().root / "town_jobs")
+
+
 def reset_storage() -> None:
     get_storage.cache_clear()
+    get_town_service.cache_clear()
+
+
+def reset_town_service() -> None:
+    get_town_service.cache_clear()

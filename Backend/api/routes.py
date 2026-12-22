@@ -5,18 +5,24 @@ from __future__ import annotations
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
+from fastapi.responses import FileResponse
 
-from api.deps import get_storage
+from api.deps import get_storage, get_town_service
 from api.models import (
     DraftRequest,
     Script,
     ScriptList,
+    TownJobCreate,
+    TownPlanUpdate,
+    TownScriptUpdate,
+    TownStoryCreate,
     TranscriptRequest,
     TranscriptResponse,
     ValidationResponse,
     VideoList,
 )
 from api.services import TranscriptService, build_draft
+from api.services.town import TownError
 from api.services.scripts_store import SCRIPT_PATH, read_script, write_script
 from scripts.fetch.scripts.errors import (
     FetchError,
@@ -57,6 +63,7 @@ def health() -> dict[str, Any]:
         "script_path": str(SCRIPT_PATH),
         "script_exists": SCRIPT_PATH.exists(),
         "storage": get_storage().stats(),
+        "town": get_town_service().status(),
     }
 
 
@@ -168,3 +175,116 @@ def get_script_by_pk(script_pk: int) -> dict[str, Any]:
     if record is None:
         raise HTTPException(status_code=404, detail=f"script {script_pk} does not exist")
     return record
+
+
+# ------------------------------------------------------------------ Town Stories
+
+
+def _town_error(exc: TownError) -> HTTPException:
+    return HTTPException(status_code=exc.status_code, detail=str(exc))
+
+
+@router.get("/town/status")
+def town_status() -> dict[str, Any]:
+    return get_town_service().status()
+
+
+@router.get("/town/cast")
+def town_cast() -> dict[str, Any]:
+    try:
+        return {"items": get_town_service().cast()}
+    except TownError as exc:
+        raise _town_error(exc) from exc
+
+
+@router.get("/town/stories")
+def town_list_stories() -> dict[str, Any]:
+    try:
+        return {"items": get_town_service().list_stories()}
+    except TownError as exc:
+        raise _town_error(exc) from exc
+
+
+@router.post("/town/stories", status_code=201)
+def town_create_story(payload: TownStoryCreate) -> dict[str, Any]:
+    try:
+        return get_town_service().create_story(
+            title=payload.title,
+            script=payload.script,
+            roblox_script=payload.roblox_script.model_dump() if payload.roblox_script else None,
+            target_seconds=payload.target_seconds,
+        )
+    except TownError as exc:
+        raise _town_error(exc) from exc
+
+
+@router.get("/town/stories/{name}")
+def town_get_story(name: str) -> dict[str, Any]:
+    try:
+        return get_town_service().get_story(name)
+    except TownError as exc:
+        raise _town_error(exc) from exc
+
+
+@router.put("/town/stories/{name}/script")
+def town_update_script(name: str, payload: TownScriptUpdate) -> dict[str, Any]:
+    try:
+        return get_town_service().update_script(name, payload.text)
+    except TownError as exc:
+        raise _town_error(exc) from exc
+
+
+@router.put("/town/stories/{name}/plan")
+def town_update_plan(name: str, payload: TownPlanUpdate) -> dict[str, Any]:
+    try:
+        return get_town_service().update_plan(name, payload.plan)
+    except TownError as exc:
+        raise _town_error(exc) from exc
+
+
+@router.delete("/town/stories/{name}")
+def town_delete_story(name: str) -> dict[str, Any]:
+    try:
+        return get_town_service().delete_story(name)
+    except TownError as exc:
+        raise _town_error(exc) from exc
+
+
+@router.get("/town/stories/{name}/media/{filename}")
+def town_media(name: str, filename: str) -> FileResponse:
+    try:
+        path = get_town_service().media_path(name, filename)
+    except TownError as exc:
+        raise _town_error(exc) from exc
+    return FileResponse(path)
+
+
+@router.post("/town/stories/{name}/jobs", status_code=202)
+def town_start_job(name: str, payload: TownJobCreate) -> dict[str, Any]:
+    try:
+        return get_town_service().submit_job(
+            name, payload.action, target_seconds=payload.target_seconds
+        )
+    except TownError as exc:
+        raise _town_error(exc) from exc
+
+
+@router.get("/town/jobs")
+def town_list_jobs(story: str | None = Query(default=None)) -> dict[str, Any]:
+    return {"items": get_town_service().list_jobs(story=story)}
+
+
+@router.get("/town/jobs/{job_id}")
+def town_get_job(job_id: str) -> dict[str, Any]:
+    try:
+        return get_town_service().get_job(job_id)
+    except TownError as exc:
+        raise _town_error(exc) from exc
+
+
+@router.post("/town/jobs/{job_id}/cancel")
+def town_cancel_job(job_id: str) -> dict[str, Any]:
+    try:
+        return get_town_service().cancel_job(job_id)
+    except TownError as exc:
+        raise _town_error(exc) from exc

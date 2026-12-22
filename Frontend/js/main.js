@@ -1,6 +1,7 @@
 import { api, ApiError } from "./api.js";
 import { setState, state, subscribe } from "./state.js";
 import { render, setHealth, status, toast } from "./render.js";
+import { initTown } from "./town.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -283,6 +284,7 @@ function wire() {
 async function boot() {
   subscribe(render);
   wire();
+  initTown({ toast });
   await checkHealth();
 
   try {

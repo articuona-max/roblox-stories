@@ -628,6 +628,386 @@ button.lib-row.active {
   padding: 4px;
 }
 
+button.chip,
+span.chip {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.chip.ok {
+  color: var(--accent-2);
+  border-color: rgba(61, 220, 151, 0.35);
+}
+
+.chip.warn {
+  color: var(--warn);
+  border-color: rgba(255, 176, 32, 0.4);
+}
+
+.chip.bad {
+  color: #ff8095;
+  border-color: rgba(255, 59, 92, 0.4);
+}
+
+button.danger {
+  color: #ff8095;
+  border-color: rgba(255, 59, 92, 0.35);
+}
+
+button.danger:hover:not(:disabled) {
+  background: rgba(255, 59, 92, 0.12);
+  border-color: rgba(255, 59, 92, 0.55);
+}
+
+/* ------------------------------------------------------------ town stories */
+
+#panel-town {
+  min-height: 320px;
+}
+
+#panel-town h3 {
+  margin: 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+
+.town-head-tools {
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.town-head-tools button {
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+.town-intro {
+  line-height: 1.5;
+}
+
+.town-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.6fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.town-side,
+.town-detail {
+  background: #0d1017;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.town-create-box {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.town-script-new {
+  min-height: 110px;
+}
+
+.town-create-row {
+  align-items: flex-end;
+}
+
+.town-create-row button {
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.town-list-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.town-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 360px;
+  overflow: auto;
+}
+
+button.town-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 8px 10px;
+}
+
+button.town-row:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border);
+}
+
+button.town-row.active {
+  border-color: rgba(255, 59, 92, 0.55);
+  background: rgba(255, 59, 92, 0.09);
+}
+
+.town-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.town-row-title {
+  font-size: 13px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.town-row-sub {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.town-row-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.town-detail {
+  gap: 10px;
+}
+
+.town-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.town-heading h3 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--text);
+}
+
+.town-heading .hint {
+  display: block;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.town-detail-head button {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.town-video {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #090b10;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.town-player {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  border-radius: 9px;
+  background: #000;
+}
+
+.town-video-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.town-video-caption .hint {
+  overflow-wrap: anywhere;
+}
+
+.town-link {
+  color: var(--accent-2);
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.town-link:hover {
+  text-decoration: underline;
+}
+
+.town-sheets summary,
+.town-plan-details summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+  font-family: var(--mono);
+  padding: 4px 0;
+}
+
+.town-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.town-sheet-link {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  background: #090b10;
+}
+
+.town-sheet {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.town-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.town-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.town-textarea {
+  min-height: 170px;
+  font-size: 12.5px;
+}
+
+.town-plan-editor {
+  min-height: 230px;
+  margin: 6px 0;
+}
+
+.town-editor button,
+.town-plan-details button {
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.town-run {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.town-target {
+  flex: 0 0 105px;
+}
+
+.town-run button {
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.town-job {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #090b10;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px;
+}
+
+.town-job-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.town-job-state {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.town-job-state.succeeded {
+  color: var(--accent-2);
+}
+
+.town-job-state.failed,
+.town-job-state.cancelled {
+  color: #ff8095;
+}
+
+.town-job-state.running {
+  color: var(--warn);
+}
+
+.town-job-log {
+  margin: 0;
+  padding: 9px;
+  max-height: 240px;
+  overflow: auto;
+  background: #05070a;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #c9d3e6;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.town-job button {
+  align-self: flex-start;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .town-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ------------------------------------------------------------------ toast */
 
 .toast {

@@ -1,18 +1,21 @@
 # Shorts Studio — Frontend
 
 No build step. Plain HTML, CSS and ES modules, served by the backend at
-`http://127.0.0.1:8000/`.
+`http://127.0.0.1:8000/` (or `http://<server-ip>:8000/` after the AWS deployment
+in `../deploy/`). The Town Stories status line also shows the engine CPU budget,
+for example `CPU 4/12 cores`.
 
 ## Files
 
 | File | Role |
 | --- | --- |
-| `index.html` | Source → Transcript → Script JSON → Storyboard, plus the Library panel |
-| `styles.css` | Dark theme, responsive 2-column grid, card chips, toast |
+| `index.html` | Source → Transcript → Script JSON → Storyboard → Town Stories → Library |
+| `styles.css` | Dark theme, responsive 2-column grid, card chips, Town Stories layout, toast |
 | `js/api.js` | Only place that talks to the backend (`fetch` + error normalisation) |
 | `js/state.js` | Tiny observable store shared by the panels |
-| `js/render.js` | Pure DOM rendering from state (transcript, transactions, issues, storyboard, toast) |
-| `js/main.js` | Event wiring and the action flow (fetch, draft, validate, save, load, copy) |
+| `js/render.js` | Pure DOM rendering from state (transcript, transactions, issues, storyboard, library, town status/job) |
+| `js/town.js` | Town Stories panel: story list/detail editors, media, job actions and polling |
+| `js/main.js` | Event wiring and the action flow (fetch, draft, validate, save, load, copy, town boot) |
 
 ## Connection order
 
@@ -25,10 +28,11 @@ index.html
                          │
                          ▼
 Backend/api/routes.py    /api/health, /api/transcripts, /api/drafts,
-                         /api/validate, /api/script
+                         /api/validate, /api/script, /api/town/*
   ├─ services/transcripts.py → scripts/fetch/scripts/youtube.py (yt-dlp + retries)
   ├─ services/draft.py       → scripts/validation.py (word budget, enums)
   ├─ services/scripts_store.py → Backend/script.json (atomic write)
+  ├─ services/town.py + town_starter.py → ../town-story-engine/make_video.py
   └─ api/deps.py → storage/ShortsStorage
        ├─ storage/repository.py  → SQLite (storage/data/shorts.db)
        └─ storage/file_store.py  → storage/data/files/<video_id>/…
@@ -47,7 +51,17 @@ Backend/api/routes.py    /api/health, /api/transcripts, /api/drafts,
    current `Backend/script.json`.
 4. **Storyboard** — live scene cards with speaker, text and emotion/camera/
    setting/sfx chips, plus a word-budget bar that turns green inside 100–130.
-5. **Library** — every video tracked in SQLite: transcript count, saved script
+5. **Town Stories** — engine connection status with Refresh; create a starter
+   story from text or from the current Script JSON; pick a clip from the list
+   (engine clips show an `engine` chip, Studio-created ones `studio`); edit
+   narration and staging (`plan.json`) and save; run Check, Voice, Preview,
+   Final or Post and watch the live job log (Cancel stops a running job); play
+   the latest video and browse contact sheets. Starter plans show a `starter
+   plan` badge until the plan is saved or Check passes. Removing a Studio story
+   moves it to `Backend/storage/data/town_trash/`; engine clips cannot be removed
+   here. Polling updates only the job log/buttons, so it does not replace the
+   editor or steal focus; editors become read-only while a job runs.
+6. **Library** — every video tracked in SQLite: transcript count, saved script
    versions and files. Pick a video to inspect its transcript, script versions
    (Load puts one back in the editor), stored file paths and logged
    transactions. *Forget* removes the video, its rows and its folder.
